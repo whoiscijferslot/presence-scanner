@@ -4,6 +4,8 @@ A home-presence monitoring service, reconstructed and documented as a case study
 
 The origin matters: this is a sanitized reconstruction of a surveillance tool that was built to watch a specific person. It is published to make that capability legible and defensible, not to make it easy. All identifiers are mock values, and the research was carried out with consent on hardware the author controls.
 
+<img width="1020" height="796" alt="POC" src="https://github.com/user-attachments/assets/ff7baa00-7be7-4837-a446-8fd7164fcc4b" />
+
 ## Overview
 
 The repository has two halves that explain each other.
