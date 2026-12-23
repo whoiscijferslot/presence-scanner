@@ -36,7 +36,7 @@ The lab mock (`research/mock_zyxel_vuln_6952.py`) and PoC resolve credentials wi
 2. `$LAB_USER` / `$LAB_PASS` environment variables, then
 3. demo defaults `admin` / `LabPass#2026`.
 
-POC **never reads `ZYXEL_USER` / `ZYXEL_PASS`** — it only ever talks to the local mock, never to the router. Copy `.env.example` to `.env` if you want to pin the lab credentials explicitly.
+POC **never reads `ZYXEL_USER` / `ZYXEL_PASS`** - it only ever talks to the local mock, never to the router. Copy `.env.example` to `.env` if you want to pin the lab credentials explicitly.
 
 ---
 
