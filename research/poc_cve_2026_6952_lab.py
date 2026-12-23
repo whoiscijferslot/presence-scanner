@@ -8,7 +8,7 @@
 # ///
 """POC (LAB): CVE-2026-6952 post-auth LogServer command injection on the mock.
 
-Reconstructed live-chain lab PoC matching the original ``poc_f_cve_2026_6952_lab.py``:
+Reconstructed live-chain lab PoC matching the original ``poc_cve_2026_6952_lab.py``:
 
 1. RSA+AES login handshake (real ``presence_scanner.zyxel_client`` code path).
 2. Firmware discovery + advisory compare (EX5601-T1, ``5.70(ACDZ.6)C0`` affected).
@@ -83,7 +83,7 @@ def utc_now_iso() -> str:
 
 
 class Evidence:
-    """Append-only JSONL evidence under poc/evidence/."""
+    """Append-only JSONL evidence under research/evidence/."""
 
     def __init__(self, name: str) -> None:
         EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
@@ -144,7 +144,7 @@ def normalize_lab_url(url: str, allow_nonlocal: bool = False) -> str:
         if not allow_nonlocal:
             raise SystemExit(
                 f"REFUSING to run against {url!r}: the LAB PoC only targets 127.0.0.1."
-                " Use poc_f_logserver_rce.py for live targets, or pass --allow-nonlocal"
+                " Use poc_logserver_rce.py for live targets, or pass --allow-nonlocal"
                 " ONLY when the target is your own lab mock on a container/VM interface."
             )
         print(f"[!] --allow-nonlocal: targeting {url!r} -- confirm this is YOUR lab mock, not a live router")
@@ -212,7 +212,7 @@ def dal_set(zyxel: Zyxel, oid: str, object_body: dict) -> tuple[bool, Any]:
 def main() -> None:
     args = parse_args()
     base_url = normalize_lab_url(args.url, allow_nonlocal=args.allow_nonlocal)
-    evidence = Evidence("pocF_cve_2026_6952_lab")
+    evidence = Evidence("poc_cve_2026_6952_lab")
     print(f"POC-F LAB target: {base_url} (mock; model: {args.model})")
     print("Reference: CVE-2026-6952 (Zyxel advisory 2026-07-21, post-auth LogServer command injection)")
 

@@ -32,7 +32,7 @@ Firmware reported: EX5601-T1 ``5.70(ACDZ.6)C0``  (affected by CVE-2026-6952,
 fixed version ``5.70(ACDZ.6.1)C0``).
 
 Run:
-    uv run homelab/mock_zyxel_vuln_6952.py            # 127.0.0.1:8812
+    uv run research/mock_zyxel_vuln_6952.py            # 127.0.0.1:8812
 """
 
 from __future__ import annotations

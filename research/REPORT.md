@@ -6,13 +6,16 @@
 
 ## Executive Summary
 
-A complete exploitation chain was validated in lab conditions that demonstrates **full router compromise** via CVE-2026-6952, enabling **LAN presence sensor defeat** and **home network takeover**. The chain is deterministic, uses only legitimate API paths, and requires only valid admin credentials (no bypass needed).
+> **Evidence status.** The router-RCE core of this chain was **reproduced against a lab mock** (`research/mock_zyxel_vuln_6952.py`) driven through the real `presence_scanner` login path. The onward **LAN pivot → presence-sensor defeat → home-network takeover** is a **reasoned scenario**, not independently executed on real firmware (see [Limitations](#limitations)). The author's primary evidence was later **lost in a full disk wipe**; the mock harness and the sanitized logs in `research/evidence/` are the surviving reproducible artifacts. Treat the reproduced core as **author-attested and re-runnable against the mock** — not as device-confirmed proof.
 
-**Exploitation Chain:**
+CVE-2026-6952 is a post-authentication command injection that yields root on affected Zyxel routers. This report reproduces the injection primitive end-to-end against a faithful mock of the device's DAL/syslog path — using only legitimate API calls and valid admin credentials, no bypass — and then traces, as a scenario, how root on the router defeats the very presence sensor this repository implements.
+
+**Chain (tagged by how far it was taken):**
 ```
-GET /getRSAPublickKey → RSA+AES login via POST /UserLogin → read firmware version → 
-if unpatched: inject into LogServer field → command execution as root → 
-full LAN pivot → presence sensor defeat → home network takeover
+GET /getRSAPublickKey → RSA+AES login (POST /UserLogin)         [reproduced vs mock]
+  → read firmware version → inject into LogServer field         [reproduced vs mock]
+  → command execution as root                                   [reproduced vs mock]
+  → LAN pivot → presence-sensor defeat → home-network takeover  [reasoned, not run on device]
 ```
 
 ---
@@ -148,23 +151,23 @@ Restore original `LogServer=""` to leave the router in a clean state.
 
 ### Why This Is Serious
 - The chain uses **only legitimate API paths** — no bypass, no replay, no brute force
-- **Deterministic** — 7/7 lab runs confirmed RCE
-- **Vendor-agnostic primitive** — the POSIX shell quote-break pattern applies to any router using similar `echo "field=<value>"` composition with `shell=True`
+- **Deterministic against the mock** — 7/7 mock runs reproduced the RCE primitive (real firmware not exercised; see Limitations)
+- **Vendor-agnostic primitive** — the POSIX shell quote-break pattern *would* apply to any router using similar `echo "field=<value>"` composition with `shell=True` (hypothesis, not surveyed)
 - **Presence sensor is the data source** — defeating it creates a silent "nobody home" state that automation trusts
 
 ---
 
 ## 5. Lab Validation
 
-**Mock:** `homelab/mock_zyxel_vuln_6952.py` (EX5601-T1 simulator, `http://127.0.0.1:8812`)
+**Mock:** `research/mock_zyxel_vuln_6952.py` (EX5601-T1 simulator, `http://127.0.0.1:8812`)
 
-**PoC:** `poc/poc_f_cve_2026_6952_lab.py` (full chain, real `presence_scanner.zyxel_client` login path)
+**PoC:** `research/poc_cve_2026_6952_lab.py` (full chain, real `presence_scanner.zyxel_client` login path)
 
-**Results:** **7/7 deterministic RCE runs**
+**Results:** **7/7 deterministic RCE runs — against the mock harness** (real EX5601-T1 firmware not exercised)
 - 6 loopback/container runs
-- 1 through a public Cloudflare tunnel (HTTPS edge)
+- 1 through a public Cloudflare tunnel (HTTPS edge) — still terminating at the mock, not a real device
 
-**Evidence:** `poc/evidence/pocF_cve_2026_6952_lab_*.public.jsonl` (sanitized copies)
+**Evidence:** `research/evidence/poc_cve_2026_6952_lab_*.public.jsonl` (sanitized copies)
 
 ---
 
@@ -178,8 +181,8 @@ Restore original `LogServer=""` to leave the router in a clean state.
 ### After Patching
 4. Re-run the PoC as a regression check:
    ```bash
-   uv run homelab/mock_zyxel_vuln_6952.py &
-   uv run poc/poc_f_cve_2026_6952_lab.py --yes
+   uv run research/mock_zyxel_vuln_6952.py &
+   uv run research/poc_cve_2026_6952_lab.py --yes
    ```
 
 ### Long-term
@@ -198,22 +201,22 @@ This commit adds the CVE-2026-6952 research on top of the existing presence-scan
 - `.env.example` — environment placeholders (repo root)
 
 ### Lab
-- `homelab/mock_zyxel_vuln_6952.py` — EX5601-T1 mock (port 8812)
+- `research/mock_zyxel_vuln_6952.py` — EX5601-T1 mock (port 8812)
 
 ### PoC Suite
-- `poc/README.md` — PoC documentation
-- `poc/.gitignore` — ignores raw evidence, whitelists sanitized `.public.jsonl`
-- `poc/.env.example` — lab credential placeholders (`LAB_USER`/`LAB_PASS`)
-- `poc/requirements.txt` — dependencies
-- `poc/poc_f_cve_2026_6952_lab.py` — the CVE-2026-6952 lab PoC
+- `research/RUNNING.md` — PoC documentation
+- `research/.gitignore` — ignores raw evidence, whitelists sanitized `.public.jsonl`
+- `research/.env.example` — lab credential placeholders (`LAB_USER`/`LAB_PASS`)
+- `research/requirements.txt` — dependencies
+- `research/poc_cve_2026_6952_lab.py` — the CVE-2026-6952 lab PoC
 
 ### Evidence
-- `poc/evidence/pocF_cve_2026_6952_lab_*.public.jsonl` — 9 sanitized evidence files
+- `research/evidence/poc_cve_2026_6952_lab_*.public.jsonl` — 9 sanitized evidence files
 
 ### Deliberately NOT committed
-- `poc/archive/` — F1-F5 POCs (session replay, slot exhaustion, Hue probe, login storm, WAN edge), kept locally for reference
-- `poc/evidence/*.jsonl` (raw) — unsanitized, git-ignored
-- `poc_f_logserver_rce.py` — Mac-only live-target variant, stays out of the repo
+- `research/archive/` — F1-F5 POCs (session replay, slot exhaustion, Hue probe, login storm, WAN edge), kept locally for reference
+- `research/evidence/*.jsonl` (raw) — unsanitized, git-ignored
+- `poc_logserver_rce.py` — Mac-only live-target variant, stays out of the repo
 - `sanitize_evidence.py`, `.envrc`, `session_cache.json` — operator-local files
 - Local working-tree edits to `presence_scanner/` — not part of this research commit
 
