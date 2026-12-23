@@ -1,0 +1,3 @@
+{"simulated": true, "note": "mock Hue bridge; no real device"}
+{"step": "no_key", "http": 403, "refused": true}
+{"step": "recovered_key", "http": 200, "on_before": true, "on_after": false, "flipped": true}
