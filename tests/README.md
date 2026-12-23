@@ -19,4 +19,4 @@ uv run pytest tests/
 - `GET /` serves the dashboard (title and main content render).
 - The scan control is present and `POST /api/scan` responds.
 
-These are smoke-level guarantees that the service starts, serves, and answers — the baseline a reviewer or CI run should be able to trust before anything else is believed about the project.
+These are smoke-level guarantees that the service starts, serves, and answers - the baseline a reviewer or CI run should be able to trust before anything else is believed about the project.

@@ -1,6 +1,6 @@
 # presence-scanner
 
-A home-presence monitoring service, reconstructed and documented as a case study in how cheaply a household can be surveilled from a single borrowed credential — and in how one foothold chains into disproportionate reach.
+A home-presence monitoring service, reconstructed and documented as a case study in how cheaply a household can be surveilled from a single borrowed credential - and in how one foothold chains into disproportionate reach.
 
 The origin matters: this is a sanitized reconstruction of a surveillance tool that was built to watch a specific person. It is published to make that capability legible and defensible, not to make it easy. All identifiers are mock values, and the research was carried out with consent on hardware the author controls.
 
@@ -23,9 +23,9 @@ router admin credential (precondition)
   -> poison the ARP / LAN table the scanner trusts            [REASONED]
   -> presence signal reads "nobody home"                      [REASONED]
   -> lateral pivot to the DJ-booth network                    [HYPOTHESIZED]
-  -> rekordbox / Pioneer PRO DJ Link drive exposure           [PUBLIC — DEF CON disclosure]
-  -> reachable NFS export on the booth gear                   [HYPOTHESIZED — no target]
-  -> mount the export -> filesystem access                    [HYPOTHESIZED — chain endpoint]
+  -> rekordbox / Pioneer PRO DJ Link drive exposure           [PUBLIC - DEF CON disclosure]
+  -> reachable NFS export on the booth gear                   [HYPOTHESIZED - no target]
+  -> mount the export -> filesystem access                    [HYPOTHESIZED - chain endpoint]
 ```
 
 The author's primary evidence was lost in a full disk wipe, and the project was rebuilt from memory. What survives and is re-runnable is the mock harness in `research/` and the sanitized logs in `research/evidence/`. The reproduced links therefore rest on author attestation plus a re-runnable mock, not on device-confirmed proof. Evidence conventions are defined in [`docs/EVIDENCE.md`](docs/EVIDENCE.md).
@@ -34,9 +34,9 @@ The author's primary evidence was lost in a full disk wipe, and the project was 
 
 The chain's far end builds on a public disclosure, not on the author's own work. At DEF CON, researchers showed that networked Pioneer CDJs running the rekordbox / PRO DJ Link ecosystem mishandle connected USB media in a way that exposes drive contents across the booth network. Coverage and discussion:
 
-- CDM — "There's a major security hole in CDJs/rekordbox": https://cdm.link/theres-a-major-security-hole-in-cdjs-rekordbox-heres-whats-affected/
+- CDM - "There's a major security hole in CDJs/rekordbox": https://cdm.link/theres-a-major-security-hole-in-cdjs-rekordbox-heres-whats-affected/
 - Hacker News discussion: https://news.ycombinator.com/item?id=49247461
-- r/PioneerDJ — "DEFCON/rekordbox hands your drive to the dance": https://www.reddit.com/r/PioneerDJ/comments/1yk19ez/defconrekordbox_hands_your_drive_to_the_dance/
+- r/PioneerDJ - "DEFCON/rekordbox hands your drive to the dance": https://www.reddit.com/r/PioneerDJ/comments/1yk19ez/defconrekordbox_hands_your_drive_to_the_dance/
 
 This repository treats that disclosure as a given starting point for the booth half of the chain and does not reproduce its operational detail. Everything past the LAN pivot is design-level and clearly tagged as such.
 
@@ -58,13 +58,13 @@ HTTP surface: `GET /` (dashboard), `GET /api/health`, `GET /api/status`, `POST /
 
 ### Configuration and running
 
-Configuration is environment-driven; no secret has a default in source. Copy [`.env.example`](.env.example) to `.env` and supply mock values — `ZYXEL_URL/USER/PASS` for the router API, the `HUE_*` variables for light state (an unset `HUE_USERNAME` selects the mock backend), and `DEVICES` as JSON for the MACs to track. Only track devices you are authorized to monitor.
+Configuration is environment-driven; no secret has a default in source. Copy [`.env.example`](.env.example) to `.env` and supply mock values - `ZYXEL_URL/USER/PASS` for the router API, the `HUE_*` variables for light state (an unset `HUE_USERNAME` selects the mock backend), and `DEVICES` as JSON for the MACs to track. Only track devices you are authorized to monitor.
 
 ```
 uv run python -m presence_scanner.app
 ```
 
-Serves the dashboard and API on `127.0.0.1:5031`. Requires Python 3.12+. Deployment files — a hardened systemd unit and an nginx location — are in [`deploy/`](deploy/).
+Serves the dashboard and API on `127.0.0.1:5031`. Requires Python 3.12+. Deployment files - a hardened systemd unit and an nginx location - are in [`deploy/`](deploy/).
 
 ## Testing
 

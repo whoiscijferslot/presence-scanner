@@ -12,7 +12,7 @@ On-device validation of any claim in this repo (moving a claim from `NOT TESTED`
 
 1. On hardware the researcher **owns**, in an **isolated** network.
 2. **Non-destructively**, with the minimal action needed to observe the behavior.
-3. Under **coordinated disclosure** with the affected vendor where a previously-unreported issue is involved — report first, publish later.
+3. Under **coordinated disclosure** with the affected vendor where a previously-unreported issue is involved - report first, publish later.
 
 ## Already-public issues
 
