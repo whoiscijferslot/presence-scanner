@@ -88,3 +88,13 @@ Raw evidence is git-ignored; operator-reviewed `*.public.jsonl` sanitized copies
 - POC exists in two variants: the committed lab PoC in this repo (mock-only) and the Mac-only `poc_logserver_rce.py` live-target variant, which is intentionally **not** in this repo.
 - POC evidence: raw `poc_cve_2026_6952_lab_*.jsonl` are git-ignored; the sanitized `*.public.jsonl` copies are the committable, publish-ready artifacts.
 - Disposable local artifacts to delete when back on the Mac: `/tmp/presence-scanner/poc_probe_nl.txt` (if it exists).
+
+
+## Automation-takeover simulation (SIMULATED, mock only)
+
+```bash
+uv run research/simulate_lights_control.py
+HUE_USERNAME=<recovered-key> uv run research/simulate_lights_control.py
+```
+
+Stands up an in-process mock Hue bridge and runs the control request twice: once with no key (refused) and once with the recovered key (lights off). Never run against a real bridge; the author has no Hue hardware. Writes a `sim_automation_takeover_*.public.jsonl` evidence line.

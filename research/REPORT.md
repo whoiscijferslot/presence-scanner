@@ -149,6 +149,8 @@ Restore original `LogServer=""` to leave the router in a clean state.
 5. Home automation flips to AWAY mode → lights off, thermostat changes, door locks disengage
 6. Attacker now has a silent, persistent foothold in the home network
 
+**On the lights step specifically:** the "lights off" action is demonstrated only as a SIMULATION against a mock Hue bridge (`research/simulate_lights_control.py`). It was never run on a real bridge, and the author has no Hue hardware. The simulation confirms the API shape and the key-gate (LAN access without the recovered key is refused); it is not evidence of real-device control. Status: SIMULATED.
+
 ### Why This Is Serious
 - The chain uses **only legitimate API paths** - no bypass, no replay, no brute force
 - **Deterministic against the mock** - 7/7 mock runs reproduced the RCE primitive (real firmware not exercised; see Limitations)

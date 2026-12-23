@@ -22,6 +22,7 @@ router admin credential (precondition)
   -> root on the EX5601-T1                                     [REPRODUCED]
   -> poison the ARP / LAN table the scanner trusts            [REASONED]
   -> presence signal reads "nobody home"                      [REASONED]
+  -> with the recovered Hue key, cut the lights / automation    [SIMULATED - mock bridge]
   -> lateral pivot to the DJ-booth network                    [HYPOTHESIZED]
   -> rekordbox / Pioneer PRO DJ Link drive exposure           [PUBLIC - DEF CON disclosure]
   -> reachable NFS export on the booth gear                   [HYPOTHESIZED - no target]
@@ -29,6 +30,9 @@ router admin credential (precondition)
 ```
 
 The author's primary evidence was lost in a full disk wipe, and the project was rebuilt from memory. What survives and is re-runnable is the mock harness in `research/` and the sanitized logs in `research/evidence/`. The reproduced links therefore rest on author attestation plus a re-runnable mock, not on device-confirmed proof. Evidence conventions are defined in [`docs/EVIDENCE.md`](docs/EVIDENCE.md).
+
+
+The automation-takeover link (cutting the lights once the Hue key is recovered) is demonstrated as a SIMULATION against a mock bridge in `research/simulate_lights_control.py`. It was never run against a real Hue bridge; the author has no Hue hardware. The simulation also shows the gate: a stranger on the LAN with no recovered key is refused, which is why this link rides on key recovery, not LAN access.
 
 ### The rekordbox endpoint
 
